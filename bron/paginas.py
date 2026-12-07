@@ -97,8 +97,8 @@ HOME_FAQ = [
      "MKI-berekeningen voor infraprojecten in heel Nederland: bruggen, kademuren, wegen, dijken en kabeltracés. Met advies over "
      "wat de uitkomst betekent voor uw vergunning of inschrijving."),
     ("Werken jullie alleen in Noord-Nederland?",
-     "Nee. Onze thuisbasis is Buitenpost, maar de berekeningen zijn bureauwerk. We werken voor projecten in heel Nederland, "
-     "van Groningen tot Brabant."),
+     "Nee. We zijn gevestigd in Buitenpost en werken graag voor opdrachtgevers in Friesland, Groningen en Drenthe. "
+     "Zit u ergens anders in Nederland? Dan helpen we u ook graag: de berekeningen zijn bureauwerk, dus afstand maakt niet uit."),
     ("Wat is het verschil tussen een AERIUS- en een MKI-berekening?",
      'Een <a href="/aerius-berekening/">AERIUS-berekening</a> gaat over stikstof die neerslaat op beschermde natuur, vooral door '
      'het materieel en verkeer tijdens de uitvoering. Een <a href="/mki-berekening/">MKI-berekening</a> drukt de milieu-impact van '
@@ -116,7 +116,7 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
     <div class="wrap">
       <p class="kicker">Ingenieursbureau uit het Noorden</p>
       <h1 id="slogan">Inzicht in impact.</h1>
-      <p class="hero-lead">AERIUS- en MKI-berekeningen voor infraprojecten in heel Nederland. Met helder advies bij de uitkomst en hulp in het contact met de vergunningverlener.</p>
+      <p class="hero-lead">AERIUS- en MKI-berekeningen voor infraprojecten, vanuit Noord-Nederland. Met helder advies bij de uitkomst en hulp in het contact met de vergunningverlener. Zit u ergens anders in Nederland? Dan helpen we u ook graag.</p>
       <div class="hero-actions">
         <a class="btn btn-green" href="/aerius-berekening/">AERIUS-berekening</a>
         <a class="btn btn-line" href="/mki-berekening/">MKI-berekening</a>
@@ -128,7 +128,7 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
     <div class="wrap center">
       <div class="intro">
         <p class="kicker">Waarom bij ons</p>
-        <h2 id="waarom">Een team dat weet wat er gevraagd wordt</h2>
+        <h2 id="waarom">Ingenieursbureau uit Noord-Nederland, voor heel Nederland</h2>
         <span class="rule"></span>
         <p>In2Impact is een ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland maken we AERIUS-stikstofberekeningen en MKI-berekeningen voor infraprojecten in heel Nederland. We werkten eerder bij ingenieursbureaus, aannemers en overheden, en weten wat een vergunningverlener of aanbestedende dienst verwacht.</p>
         <p>We hebben uiteenlopende ontwerptrajecten en tenders van dichtbij meegemaakt. Die ervaring vertalen we naar meer dan alleen een berekening: helder en praktisch advies over wat de resultaten betekenen, welke kansen er liggen en wat de vervolgstappen zijn richting vergunning of gunning. Met korte lijnen en snelle doorlooptijden.</p>
@@ -216,7 +216,7 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
 
 PAGINAS.append(dict(
     path="/", nav=None,
-    title="AERIUS- en MKI-berekeningen voor infra | In2Impact",
+    title="AERIUS- en MKI-berekeningen voor infra | In2Impact Noord-Nederland",
     desc="Ingenieursbureau uit Buitenpost. AERIUS- en MKI-berekeningen voor bruggen, kademuren, wegen, dijken en kabeltracés in heel Nederland. Vaste prijs na intake.",
     ld=[org_ld()], faq=HOME_FAQ, body=home_body))
 
@@ -251,9 +251,9 @@ AERIUS_FAQ = [
      "Ja. We lichten de berekening toe, passen hem aan waar nodig en denken mee over maatregelen om de depositie te verlagen."),
 ]
 
-aerius_body = f'''{page_hero([("Home", "/"), ("AERIUS-berekening", "/aerius-berekening/")], "Stikstof", "AERIUS-berekening laten maken",
+aerius_body = f'''{page_hero([("Home", "/"), ("AERIUS-berekening", "/aerius-berekening/")], "Uit Noord-Nederland", "AERIUS-berekening laten maken",
     "Een AERIUS-berekening laat zien hoeveel stikstof uw project neerslaat op Natura 2000-gebieden. In2Impact maakt die berekening met AERIUS Calculator, voor de bouwfase en de gebruiksfase, en vertelt u wat de uitkomst betekent voor uw natuurvergunning. Voor een overzichtelijk project heeft u het rapport meestal binnen enkele werkdagen nadat de gegevens compleet zijn.",
-    "/img/aerius.jpg", "Bospad door een hoog naaldbos met zonlicht tussen de bomen")}
+    "/img/aerius.jpg", "Bospad door een hoog naaldbos met zonlicht tussen de bomen", regio=True)}
 
   {two_col(
     head("Wat het is", "Wat een AERIUS-berekening laat zien") +
@@ -293,7 +293,7 @@ aerius_body = f'''{page_hero([("Home", "/"), ("AERIUS-berekening", "/aerius-bere
 PAGINAS.append(dict(
     path="/aerius-berekening/", nav="aerius", og="/img/aerius.jpg",
     crumbs=[("Home", "/"), ("AERIUS-berekening", "/aerius-berekening/")],
-    title="AERIUS-berekening laten maken | In2Impact",
+    title="AERIUS-berekening laten maken | In2Impact Noord-Nederland",
     desc="Stikstofdepositie van uw project berekend met AERIUS Calculator, voor bouw- en gebruiksfase. Inclusief advies richting natuurvergunning.",
     service={"name": "AERIUS-berekening", "type": "Stikstofdepositieberekening met AERIUS Calculator"},
     faq=AERIUS_FAQ, body=aerius_body))
@@ -302,7 +302,7 @@ PAGINAS.append(dict(
 def sector_page(parent, parent_path, parent_label, slug, kicker, h1, title, desc, lead, img, alt, sections, faq, dienst, links, service_name, faq_title=None):
     path = f"{parent_path}{slug}/"
     crumbs = [("Home", "/"), (parent_label, parent_path), (kicker, path)]
-    body = (page_hero(crumbs, parent_label, h1, lead, img, alt) + "\n\n  " +
+    body = (page_hero(crumbs, parent_label, h1, lead, img, alt, regio=True) + "\n\n  " +
             "\n\n  ".join(sections) + "\n\n  " +
             faq_section(faq_title or f"Vragen over {h1 if h1[:2].isupper() else h1[0].lower() + h1[1:]}", faq) + "\n\n  " +
             section(head("Verder lezen", "Meer over dit onderwerp") + related(links), alt=True) + "\n\n  " +
@@ -422,9 +422,9 @@ MKI_FAQ = [
      'Het hangt af van de omvang van het ontwerp. Zie de pagina <a href="/kosten/">kosten</a>. Na de intake krijgt u een offerte op maat.'),
 ]
 
-mki_body = f'''{page_hero([("Home", "/"), ("MKI-berekening", "/mki-berekening/")], "Milieukosten", "MKI-berekening laten maken",
+mki_body = f'''{page_hero([("Home", "/"), ("MKI-berekening", "/mki-berekening/")], "Uit Noord-Nederland", "MKI-berekening laten maken",
     "Een MKI-berekening drukt de milieu-impact van uw ontwerp uit in euro's: de Milieukostenindicator. In2Impact rekent met DuboCalc en de Nationale Milieudatabase, volgens de landelijke Bepalingsmethode Milieuprestatie Bouwwerken. We laten zien waar de milieukosten zitten en rekenen varianten door die de MKI verlagen, zodat u sterker staat in een aanbesteding.",
-    "/img/mki.jpg", "Ingenieur tekent met potlood en liniaal aan een constructietekening op een bureau")}
+    "/img/mki.jpg", "Ingenieur tekent met potlood en liniaal aan een constructietekening op een bureau", regio=True)}
 
   {two_col(
     head("Wat het is", "Wat een MKI-berekening laat zien") +
@@ -481,7 +481,7 @@ mki_body = f'''{page_hero([("Home", "/"), ("MKI-berekening", "/mki-berekening/")
 PAGINAS.append(dict(
     path="/mki-berekening/", nav="mki", og="/img/mki.jpg",
     crumbs=[("Home", "/"), ("MKI-berekening", "/mki-berekening/")],
-    title="MKI-berekening laten maken | In2Impact",
+    title="MKI-berekening laten maken | In2Impact Noord-Nederland",
     desc="MKI-berekening met DuboCalc en de Nationale Milieudatabase. We rekenen varianten door om uw MKI te verlagen. Reactie binnen één werkdag.",
     service={"name": "MKI-berekening", "type": "Milieukostenindicator (MKI) berekening"},
     faq=MKI_FAQ, body=mki_body))

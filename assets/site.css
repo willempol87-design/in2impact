@@ -216,3 +216,4 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding-block:20px;font-
 .cta-band a.tel{color:#fff;font-weight:800}
 .page-hero.solo .wrap{grid-template-columns:minmax(0,1fr)}
 footer p+p{margin-top:10px}
+.regio{margin-top:16px;font-size:.98rem;color:var(--text);padding-left:14px;border-left:3px solid var(--green)}

@@ -27,6 +27,9 @@ KVK = "42128586"
 VASTE_ZIN = ("In2Impact · Ingenieursbureau voor AERIUS en MKI in de infra · Vanuit Noord-Nederland "
              "voor heel Nederland · Ried 10, 9285 KK Buitenpost · KvK 42128586")
 
+REGIO = ('\n        <p class="regio">Ingenieursbureau uit Noord-Nederland, gevestigd in Buitenpost. '
+         'Zit u ergens anders in Nederland? Dan helpen we u ook graag.</p>')
+
 LOGO_SVG = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 C6 18 20 6 44 4 C44 28 32 42 6 42Z" fill="#1f9d55"/>'
             '<path d="M10 38 L19 29 L24 32 L36 16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
             '<path d="M30 15 L36.5 15.5 L36 22" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -131,7 +134,7 @@ def crumbs_ld(crumbs):
 
 # ---------- bouwstenen ----------
 
-def page_hero(crumbs, kicker, h1, lead, img=None, alt=""):
+def page_hero(crumbs, kicker, h1, lead, img=None, alt="", regio=False):
     trail = " / ".join([f'<a href="{u}">{esc(n)}</a>' for n, u in crumbs[:-1]] + [esc(crumbs[-1][0])])
     fig = (f'<figure><img src="{img}" alt="{esc(alt)}" width="1400" height="840"></figure>' if img else "")
     return f'''<section class="page-hero{'' if img else ' solo'}">
@@ -141,7 +144,7 @@ def page_hero(crumbs, kicker, h1, lead, img=None, alt=""):
         <p class="kicker" style="margin-top:18px">{esc(kicker)}</p>
         <h1>{esc(h1)}</h1>
         <span class="rule"></span>
-        <p class="answer">{lead}</p>
+        <p class="answer">{lead}</p>{REGIO if regio else ""}
       </div>
       {fig}
     </div>
@@ -168,7 +171,8 @@ def cta(dienst="", tekst=None):
                 f'<a class="tel" href="tel:{tel[1]}">{tel[0]}</a></p>') if label else \
                (f'<p>Bel voor AERIUS <a class="tel" href="tel:{TEL_AERIUS[1]}">{TEL_AERIUS[0]}</a>, '
                 f'voor MKI <a class="tel" href="tel:{TEL_MKI[1]}">{TEL_MKI[0]}</a>.</p>')
-    tekst = tekst or "Beschrijf kort uw project. Binnen één werkdag hoort u wat de mogelijkheden, de doorlooptijd en de prijs zijn."
+    tekst = tekst or ("Beschrijf kort uw project. Binnen één werkdag hoort u wat de mogelijkheden, de doorlooptijd en de prijs zijn. "
+                      "Vanuit Buitenpost werken we voor projecten in heel Nederland.")
     return f'''<section class="cta-band" aria-labelledby="cta-titel">
     <div class="wrap">
       <div>
