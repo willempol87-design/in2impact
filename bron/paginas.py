@@ -20,19 +20,16 @@ from build import page_hero, faq_section, cta, related, esc, org_ld, MAIL, TEL_A
 # ------------------------------------------------------------------
 PRIJZEN = {
     "aerius_een_fase": (400, 900),      # AERIUS, één fase (alleen bouw- of alleen gebruiksfase), overzichtelijk project
-    "aerius_bouw_gebruik": (700, 1800),  # AERIUS, bouw- én gebruiksfase, bijv. woningbouwplan
-    "aerius_agrarisch": (800, 2000),     # AERIUS agrarisch bedrijf / stal
+    "aerius_bouw_gebruik": (700, 1800),  # AERIUS, bouw- én gebruiksfase, bijv. nieuwe of verbrede weg
     "aerius_infra": (900, 2500),         # AERIUS infra/GWW bouwfase, lijnvormig of meerdere werkvakken
     "mki_basis": (900, 2500),            # MKI-berekening één ontwerp
     "mki_tender": (2000, 6000),           # MKI voor een tender, inclusief varianten en onderbouwing
-    "mpg_woning": (350, 900),           # MPG woning / klein woningbouwproject
-    "mpg_utiliteit": (1000, 3500),        # MPG kantoor of utiliteitsgebouw
     "uurtarief": 100,            # uurtarief voor meerwerk, vragen bevoegd gezag e.d.
 }
 
 
 def euro(v):
-    return f"€ {v:,}".replace(",", ".")
+    return f"€\u00a0{v:,}".replace(",", ".")
 
 
 def prijs(key):
@@ -79,8 +76,6 @@ def head(kicker, title, intro=None, hid=None):
 
 
 AERIUS_SECTOREN = [
-    ("Woningbouw", "/aerius-berekening/woningbouw/", "Bouw- en gebruiksfase van een woningbouwplan of omgevingsplanwijziging."),
-    ("Agrarisch", "/aerius-berekening/agrarisch/", "Stallen, uitbreidingen en wijzigingen op agrarische bedrijven."),
     ("Zonnepark en windpark", "/aerius-berekening/zonnepark-windpark/", "Aanleg van zonneparken, windparken en kabeltracés."),
     ("Infra en bouwfase", "/aerius-berekening/infra-bouwfase/", "Bouwmaterieel en bouwverkeer bij wegen, bruggen, kades en dijken."),
 ]
@@ -99,16 +94,15 @@ PAGINAS = []
 HOME_FAQ = [
     ("Wat doet In2Impact?",
      "In2Impact is een ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland maken we AERIUS-stikstofberekeningen, "
-     "MKI-berekeningen en MPG-berekeningen voor projecten in heel Nederland, met advies over wat de uitkomst betekent voor "
-     "uw vergunning of inschrijving."),
+     "MKI-berekeningen voor infraprojecten in heel Nederland: bruggen, kademuren, wegen, dijken en kabeltracés. Met advies over "
+     "wat de uitkomst betekent voor uw vergunning of inschrijving."),
     ("Werken jullie alleen in Noord-Nederland?",
      "Nee. Onze thuisbasis is Buitenpost, maar de berekeningen zijn bureauwerk. We werken voor projecten in heel Nederland, "
      "van Groningen tot Brabant."),
-    ("Wat is het verschil tussen een AERIUS-, MKI- en MPG-berekening?",
-     'Een <a href="/aerius-berekening/">AERIUS-berekening</a> gaat over stikstof die neerslaat op beschermde natuur. '
-     'Een <a href="/mki-berekening/">MKI-berekening</a> drukt de milieu-impact van een ontwerp uit in euro\'s, vooral in de '
-     'grond-, weg- en waterbouw. Een <a href="/mpg-berekening/">MPG-berekening</a> is de milieuprestatie van een gebouw, '
-     "verplicht bij nieuwbouw van onder meer woningen en kantoren."),
+    ("Wat is het verschil tussen een AERIUS- en een MKI-berekening?",
+     'Een <a href="/aerius-berekening/">AERIUS-berekening</a> gaat over stikstof die neerslaat op beschermde natuur, vooral door '
+     'het materieel en verkeer tijdens de uitvoering. Een <a href="/mki-berekening/">MKI-berekening</a> drukt de milieu-impact van '
+     "de materialen in een ontwerp uit in euro's, en telt steeds vaker mee in aanbestedingen. Bij veel infraprojecten zijn ze allebei nodig."),
     ("Wat kost een berekening?",
      'Dat hangt af van de omvang van het project. Op de pagina <a href="/kosten/">kosten</a> staan prijsindicaties per soort '
      "berekening. Na een korte intake krijgt u altijd een offerte op maat met een vaste prijs."),
@@ -122,11 +116,10 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
     <div class="wrap">
       <p class="kicker">Ingenieursbureau uit het Noorden</p>
       <h1 id="slogan">Inzicht in impact.</h1>
-      <p class="hero-lead">AERIUS-, MKI- en MPG-berekeningen voor projecten in heel Nederland. Met helder advies bij de uitkomst en hulp in het contact met de vergunningverlener.</p>
+      <p class="hero-lead">AERIUS- en MKI-berekeningen voor infraprojecten in heel Nederland. Met helder advies bij de uitkomst en hulp in het contact met de vergunningverlener.</p>
       <div class="hero-actions">
         <a class="btn btn-green" href="/aerius-berekening/">AERIUS-berekening</a>
         <a class="btn btn-line" href="/mki-berekening/">MKI-berekening</a>
-        <a class="btn btn-line" href="/mpg-berekening/">MPG-berekening</a>
       </div>
     </div>
   </section>
@@ -137,7 +130,7 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
         <p class="kicker">Waarom bij ons</p>
         <h2 id="waarom">Een team dat weet wat er gevraagd wordt</h2>
         <span class="rule"></span>
-        <p>In2Impact is een ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland maken we AERIUS-stikstofberekeningen, MKI-berekeningen en MPG-berekeningen voor projecten in heel Nederland. We werkten eerder bij ingenieursbureaus, aannemers en overheden, en weten wat een vergunningverlener of aanbestedende dienst verwacht.</p>
+        <p>In2Impact is een ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland maken we AERIUS-stikstofberekeningen en MKI-berekeningen voor infraprojecten in heel Nederland. We werkten eerder bij ingenieursbureaus, aannemers en overheden, en weten wat een vergunningverlener of aanbestedende dienst verwacht.</p>
         <p>We hebben uiteenlopende ontwerptrajecten en tenders van dichtbij meegemaakt. Die ervaring vertalen we naar meer dan alleen een berekening: helder en praktisch advies over wat de resultaten betekenen, welke kansen er liggen en wat de vervolgstappen zijn richting vergunning of gunning. Met korte lijnen en snelle doorlooptijden.</p>
       </div>
       <div class="usp">
@@ -182,13 +175,13 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
     <figure><img src="/img/mki.jpg" alt="Ingenieur tekent met potlood en liniaal aan een constructietekening op een bureau" width="1400" height="788" loading="lazy"></figure>
   </section>
 
-  <section class="feature" aria-labelledby="f-mpg">
+  <section class="feature" aria-labelledby="f-infra">
     <div class="copy">
-      <p class="kicker">Gebouwen</p>
-      <h2 id="f-mpg">MPG-berekening</h2>
+      <p class="kicker">Infra</p>
+      <h2 id="f-infra">Van kademuur tot kabeltracé</h2>
       <span class="rule"></span>
-      <p>Voor nieuwe woningen, kantoren en sinds 1 juli 2026 ook voor onder meer scholen, winkels en bedrijfshallen is een MPG-berekening nodig bij de vergunning of bouwmelding. We maken de berekening en laten zien met welke materiaalkeuzes u ruim onder de eis blijft.</p>
-      <a class="more" href="/mpg-berekening/">Meer over de MPG-berekening {ARROW}</a>
+      <p>We rekenen voor de grond-, weg- en waterbouw en de energie-infrastructuur. Van het vervangen van een kademuur of brug tot een nieuwe weg, dijkversterking of kabeltracé. We kennen de uitvoering, dus de materieelinzet en de materialen in onze berekeningen kloppen met wat er echt gebouwd wordt.</p>
+      <a class="more" href="/aerius-berekening/infra-bouwfase/">Stikstof in de bouwfase van infra {ARROW}</a>
     </div>
     <figure><img src="/img/gww.jpg" alt="Grachtenpanden en een kademuur langs een gracht in de avondschemering" width="1400" height="933" loading="lazy"></figure>
   </section>
@@ -197,9 +190,9 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
     <div class="wrap center">
       <div class="intro">
         <p class="kicker">Projecten</p>
-        <h2 id="projecten">Van kademuur tot zonnepark</h2>
+        <h2 id="projecten">Waar we voor rekenen</h2>
         <span class="rule"></span>
-        <p>We rekenen voor projecten in de grond-, weg- en waterbouw, de energietransitie, de agrarische sector en de bouw. Kies uw type project voor wat er bij dat soort werk speelt.</p>
+        <p>Kies uw type project voor wat er bij dat soort werk speelt.</p>
       </div>
       <ul class="tags">
         <li><a href="/mki-berekening/kademuren-dijken/">Kademuren en dijken</a></li>
@@ -208,8 +201,6 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
         <li><a href="/mki-berekening/aanbesteding/">MKI in aanbestedingen</a></li>
         <li><a href="/aerius-berekening/infra-bouwfase/">Stikstof in de bouwfase</a></li>
         <li><a href="/aerius-berekening/zonnepark-windpark/">Zonne- en windparken</a></li>
-        <li><a href="/aerius-berekening/woningbouw/">Woningbouw</a></li>
-        <li><a href="/aerius-berekening/agrarisch/">Agrarische bedrijven</a></li>
       </ul>
     </div>
   </section>
@@ -220,13 +211,13 @@ home_body = f'''<section class="hero" aria-labelledby="slogan">
 
 <script>
 /* Oude links (in2impact.nl/#aerius) doorsturen naar de nieuwe pagina's */
-(function(){{var m={{'#aerius':'/aerius-berekening/','#mki':'/mki-berekening/','#contact':'/contact/','#mpg':'/mpg-berekening/'}};if(m[location.hash])location.replace(m[location.hash]);}})();
+(function(){{var m={{'#aerius':'/aerius-berekening/','#mki':'/mki-berekening/','#contact':'/contact/'}};if(m[location.hash])location.replace(m[location.hash]);}})();
 </script>'''
 
 PAGINAS.append(dict(
     path="/", nav=None,
-    title="AERIUS-, MKI- en MPG-berekeningen | In2Impact",
-    desc="Ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland AERIUS-, MKI- en MPG-berekeningen voor projecten in heel Nederland. Vaste prijs na intake.",
+    title="AERIUS- en MKI-berekeningen voor infra | In2Impact",
+    desc="Ingenieursbureau uit Buitenpost. AERIUS- en MKI-berekeningen voor bruggen, kademuren, wegen, dijken en kabeltracés in heel Nederland. Vaste prijs na intake.",
     ld=[org_ld()], faq=HOME_FAQ, body=home_body))
 
 # ==================================================================
@@ -234,12 +225,12 @@ PAGINAS.append(dict(
 # ==================================================================
 AERIUS_FAQ = [
     ("Wanneer heb ik een AERIUS-berekening nodig?",
-     "Zodra uw project stikstof uitstoot in de buurt van beschermde natuur, bijvoorbeeld door bouwmaterieel, extra verkeer, "
-     "stallen of een stookinstallatie. Gemeente, provincie of omgevingsdienst vraagt dan meestal om een berekening als onderbouwing."),
+     "Zodra uw project stikstof uitstoot in de buurt van beschermde natuur, bijvoorbeeld door bouwmaterieel, bouwverkeer, "
+     "scheepvaart of extra verkeer na oplevering. Gemeente, provincie of omgevingsdienst vraagt dan meestal om een berekening als onderbouwing."),
     ("Wat is het verschil tussen de bouwfase en de gebruiksfase?",
      "De bouwfase gaat over de tijdelijke uitstoot tijdens de aanleg: graafmachines, kranen, heistellingen en vrachtverkeer. "
-     "De gebruiksfase gaat over de blijvende uitstoot daarna, zoals verkeer van bewoners of bezoekers, stallen en installaties. "
-     "Meestal moeten beide fases worden berekend."),
+     "De gebruiksfase gaat over de blijvende uitstoot daarna, zoals extra verkeer over een nieuwe of verbrede weg. "
+     "Bij veel infraprojecten zit de uitstoot vooral in de bouwfase."),
     ("Wat gebeurt er als de berekening een toename laat zien?",
      "Dan is in de regel een omgevingsvergunning voor een Natura 2000-activiteit nodig. We kijken eerst samen naar maatregelen "
      "die de depositie verlagen, zoals elektrisch of emissiearm materieel, minder transportbewegingen of een andere fasering. "
@@ -266,14 +257,13 @@ aerius_body = f'''{page_hero([("Home", "/"), ("AERIUS-berekening", "/aerius-bere
 
   {two_col(
     head("Wat het is", "Wat een AERIUS-berekening laat zien") +
-    "<p>AERIUS Calculator is het rekenprogramma dat de overheid voorschrijft om stikstofdepositie te bepalen. We brengen alle bronnen van uw project in beeld, zoals bouwmaterieel, transport, verwarming of stallen, en berekenen de depositie in mol per hectare per jaar op stikstofgevoelige natuur.</p>"
+    "<p>AERIUS Calculator is het rekenprogramma dat de overheid voorschrijft om stikstofdepositie te bepalen. We brengen alle bronnen van uw project in beeld, zoals bouwmaterieel, bouwverkeer en scheepvaart, en berekenen de depositie in mol per hectare per jaar op stikstofgevoelige natuur.</p>"
     "<p>Blijkt er een toename van depositie op stikstofgevoelige natuur, dan is in de regel een omgevingsvergunning voor een Natura 2000-activiteit nodig. Is er geen toename, dan onderbouwt de berekening juist dat dit niet nodig is.</p>",
     head("Wanneer nodig", "Voor welke projecten") + checklist([
         "<strong>Bruggen, kademuren en oevers</strong>, zoals vervanging van een kademuur of de bouw van een brug of viaduct.",
         "<strong>Wegen, dijken en waterwerken</strong>, van reconstructie van een weg tot dijkversterking.",
         "<strong>Energietransitie</strong>, zoals zonneparken, windparken, kabeltracés en netuitbreidingen.",
-        "<strong>Woningbouw en utiliteitsbouw</strong>, bij een omgevingsplanwijziging en de omgevingsvergunning.",
-        "<strong>Agrarische en industriële bedrijven</strong>, bij uitbreiding of wijziging van activiteiten.",
+        "<strong>Leidingen en tracés</strong>, zoals riolering, persleidingen en gestuurde boringen.",
     ]))}
 
   {section(head("Per sector", "AERIUS-berekening voor uw type project", "Elk soort project heeft zijn eigen bronnen en valkuilen. Lees wat er bij uw project meetelt.") + cards(AERIUS_SECTOREN), alt=True)}
@@ -286,7 +276,7 @@ aerius_body = f'''{page_hero([("Home", "/"), ("AERIUS-berekening", "/aerius-bere
         "<strong>Locatie en planning</strong>: tekening of kaart van het plangebied en de fasering van het werk.",
         "<strong>Materieel</strong>: welke machines, hoeveel uur ze draaien en hoe oud ze zijn of welke emissieklasse ze hebben.",
         "<strong>Transport</strong>: aantal vrachtwagens, bestelbussen en eventueel schepen, en hun route.",
-        "<strong>Gebruiksfase</strong>: verkeer van gebruikers, installaties en eventuele stallen of andere bronnen.",
+        "<strong>Gebruiksfase</strong>: verkeer over een nieuwe of verbrede weg en eventuele andere blijvende bronnen.",
     ]) + "<p>Ontbreekt er iets? Dan maken we samen een onderbouwde aanname.</p>")}
 
   {section(head("Werkwijze", "Van gegevens tot vergunning") + steps([
@@ -320,89 +310,6 @@ def sector_page(parent, parent_path, parent_label, slug, kicker, h1, title, desc
     PAGINAS.append(dict(path=path, nav=parent, og=img, crumbs=crumbs, title=title, desc=desc,
                         service={"name": service_name}, faq=faq, body=body))
 
-
-# ---------- AERIUS: woningbouw ----------
-sector_page("aerius", "/aerius-berekening/", "AERIUS-berekening", "woningbouw", "Woningbouw",
-    "AERIUS-berekening voor woningbouw",
-    "AERIUS-berekening woningbouw | In2Impact",
-    "Stikstofberekening voor een woningbouwplan of omgevingsplanwijziging. Bouwfase en gebruiksfase, met advies over maatregelen.",
-    "Voor vrijwel elk woningbouwplan vraagt de gemeente een AERIUS-berekening, voor zowel de bouwfase als de gebruiksfase. In2Impact berekent de stikstofdepositie van het bouwen en van het verkeer van de toekomstige bewoners, en laat zien of een natuurvergunning nodig is. Zo loopt uw omgevingsplanwijziging of vergunningaanvraag niet vast op stikstof.",
-    "/img/gww.jpg", "Grachtenpanden en een kademuur langs een gracht in de avondschemering",
-    [
-        two_col(
-            head("Bouwfase", "Wat telt mee tijdens het bouwen") + checklist([
-                "<strong>Sloop en bouwrijp maken</strong>: graafmachines, shovels en afvoer van puin en grond.",
-                "<strong>Fundering</strong>: heistellingen of schroefpaalmachines, vaak de grootste bron.",
-                "<strong>Ruwbouw</strong>: bouwkranen, betonmixers, betonpompen en aanvoer van prefab-elementen.",
-                "<strong>Bouwverkeer</strong>: vrachtwagens en bestelbussen van en naar de bouwplaats.",
-            ]),
-            head("Gebruiksfase", "Wat telt mee als er gewoond wordt") +
-            "<p>Nieuwe woningen zijn gasloos, dus de uitstoot in de gebruiksfase komt vooral van verkeer: bewoners, bezoekers en bevoorrading. We bepalen de verkeersgeneratie met de gangbare CROW-kencijfers en rekenen het verkeer door tot het opgaat in het heersende verkeersbeeld.</p>"
-            "<p>Bij grotere plannen nemen we ook voorzieningen mee, zoals een supermarkt, school of parkeergarage in het plan.</p>"),
-        section(head("Valkuilen", "Waar woningbouwberekeningen vaak op stranden") + checklist([
-                "<strong>Te optimistische draaiuren</strong>: een vergunningverlener vraagt door als de inzet van materieel niet past bij de omvang van het plan.",
-                "<strong>Fasering vergeten</strong>: bouwt u in fases over meerdere jaren, dan moet dat in de berekening terugkomen.",
-                "<strong>Verkeer te kort afgekapt</strong>: verkeer stopt niet bij de plangrens. Een te kleine wegenset levert vragen op.",
-                "<strong>Kansen laten liggen</strong>: elektrisch materieel of prefab bouwen kan de bouwfase flink verlagen. Dat rekenen we vooraf door.",
-            ]), alt=True),
-    ],
-    [
-        ("Moet ik voor een klein woningbouwplan ook een AERIUS-berekening maken?",
-         "Vaak wel. Ook bij een paar woningen vraagt de gemeente meestal om een berekening, omdat zonder berekening niet is aangetoond dat er geen stikstof neerslaat op beschermde natuur. Bij een klein plan is de berekening wel eenvoudiger en dus goedkoper."),
-        ("Wie vraagt om de berekening?",
-         "Meestal de gemeente, bij een omgevingsplanwijziging of de omgevingsvergunning voor het bouwen. Is er een toename, dan beoordeelt de provincie de natuurvergunning."),
-        ("Welke gegevens heb ik nodig voor de bouwfase?",
-         "Een bouwplanning en een inschatting van het materieel en de transportbewegingen. Heeft de aannemer nog geen planning, dan werken we met onderbouwde kentallen voor dit soort projecten."),
-        ("Hoe verlaag ik de stikstofdepositie van de bouw?",
-         "De grootste winst zit meestal in elektrisch of emissiearm materieel, minder transportbewegingen door prefab bouwen en het slim faseren van het werk. We rekenen de varianten voor u door."),
-        ("Telt de gebruiksfase mee als de woningen gasloos zijn?",
-         "Ja, want het verkeer van bewoners en bezoekers stoot stikstof uit. Bij gasloze woningen is verkeer meestal de enige bron in de gebruiksfase."),
-    ],
-    "aerius",
-    [("AERIUS-berekening", "/aerius-berekening/"), ("Stikstof in de bouwfase", "/aerius-berekening/infra-bouwfase/"),
-     ("MPG-berekening voor de woningen", "/mpg-berekening/"), ("Kosten", "/kosten/")],
-    "AERIUS-berekening woningbouw")
-
-# ---------- AERIUS: agrarisch ----------
-sector_page("aerius", "/aerius-berekening/", "AERIUS-berekening", "agrarisch", "Agrarisch",
-    "AERIUS-berekening voor agrarische bedrijven",
-    "AERIUS-berekening agrarisch en stallen | In2Impact",
-    "AERIUS-berekening voor stallen, uitbreidingen en wijzigingen op agrarische bedrijven. Vergund en nieuw naast elkaar, met advies.",
-    "Wilt u een stal bouwen, uitbreiden of het stalsysteem wijzigen, dan is een AERIUS-berekening nodig. In2Impact zet de vergunde situatie en de nieuwe situatie naast elkaar en berekent wat de wijziging betekent voor de stikstofdepositie op Natura 2000-gebieden. U weet daarmee of een natuurvergunning nodig is en waar die op moet steunen.",
-    "/img/aerius.jpg", "Bospad door een hoog naaldbos met zonlicht tussen de bomen",
-    [
-        two_col(
-            head("Bronnen", "Wat telt mee op een agrarisch bedrijf") + checklist([
-                "<strong>Stallen</strong>: aantal dieren per diercategorie en het stalsysteem met de bijbehorende emissiefactor.",
-                "<strong>Mestopslag en mestbewerking</strong>, buiten of in een aparte opslag.",
-                "<strong>Verkeer</strong>: aan- en afvoer van voer, mest, dieren en melk.",
-                "<strong>Werktuigen en installaties</strong>, zoals een trekker, shovel of noodstroomaggregaat.",
-            ]),
-            head("Referentie", "Vergund tegenover nieuw") +
-            "<p>De kern van een agrarische berekening is de vergelijking tussen wat al vergund is en wat u wilt gaan doen. Daarvoor moet duidelijk zijn wat er precies vergund is, en dat blijkt in de praktijk niet altijd eenvoudig.</p>"
-            "<p>Sinds een uitspraak van de Raad van State eind 2024 is voor intern salderen, het binnen uw eigen bedrijf wegstrepen van een toename tegen een afname, een vergunning nodig. We helpen u te bepalen wat dat voor uw plan betekent.</p>"),
-        section(head("Aanpak", "Zo pakken we het aan") + steps([
-                ("Vergunning uitzoeken", "We brengen de vergunde situatie in kaart op basis van uw bestaande vergunningen."),
-                ("Plan doorrekenen", "We berekenen de nieuwe situatie en zetten die naast de vergunde situatie."),
-                ("Varianten", "We kijken welke stalsystemen of aanpassingen de depositie verlagen."),
-                ("Aanvraag", "U krijgt een rapport voor uw aanvraag, en we beantwoorden de vragen van provincie of omgevingsdienst."),
-            ]), alt=True),
-    ],
-    [
-        ("Wanneer heb ik als agrarisch bedrijf een AERIUS-berekening nodig?",
-         "Bij elke wijziging die de uitstoot kan veranderen: nieuwbouw of uitbreiding van een stal, meer of andere dieren, een ander stalsysteem of extra mestopslag. Ook voor een omgevingsvergunning voor het bouwen van een stal wordt vaak om een berekening gevraagd."),
-        ("Mag ik een toename wegstrepen tegen een afname op mijn eigen bedrijf?",
-         "Dat heet intern salderen. Sinds een uitspraak van de Raad van State eind 2024 kan dat niet meer zonder natuurvergunning. Het kan nog wel een rol spelen in de onderbouwing van die vergunning."),
-        ("Welke gegevens hebben jullie nodig?",
-         "Uw huidige vergunningen, het aantal dieren per categorie, de stalsystemen nu en straks, een situatietekening en een inschatting van het verkeer van en naar het bedrijf."),
-        ("Kan een emissiearm stalsysteem de depositie verlagen?",
-         "Vaak wel. Elk stalsysteem heeft een eigen emissiefactor. We rekenen verschillende systemen voor u door, zodat u ziet wat het oplevert voordat u investeert."),
-        ("Wie beoordeelt de berekening?",
-         "Meestal de provincie of de omgevingsdienst die namens de provincie werkt. Stellen zij vragen, dan beantwoorden we die samen met u."),
-    ],
-    "aerius",
-    [("AERIUS-berekening", "/aerius-berekening/"), ("Kosten", "/kosten/"), ("Offerte aanvragen", "/contact/?dienst=aerius")],
-    "AERIUS-berekening agrarisch bedrijf")
 
 # ---------- AERIUS: zonnepark-windpark ----------
 sector_page("aerius", "/aerius-berekening/", "AERIUS-berekening", "zonnepark-windpark", "Zonnepark en windpark",
@@ -499,9 +406,6 @@ MKI_FAQ = [
      "Er is geen vaste goede waarde, want de MKI hangt af van de soort en de omvang van het bouwwerk. Wat telt is de vergelijking: "
      "met de referentie of de drempel uit de uitvraag, of tussen varianten. Daarom vergelijken we vaak per eenheid, zoals per "
      "vierkante meter brugdek of per strekkende meter kade."),
-    ("Wat is het verschil tussen MKI en MPG?",
-     'Ze gebruiken dezelfde rekenmethode. De MKI wordt vooral gebruikt voor GWW-projecten en aanbestedingen. De '
-     '<a href="/mpg-berekening/">MPG</a> is de variant voor gebouwen, per vierkante meter per jaar, en is verplicht bij nieuwbouw.'),
     ("Wat levert een lage MKI op in een aanbesteding?",
      'Veel opdrachtgevers geven een fictieve korting op uw inschrijfprijs als uw MKI lager is. Een goed onderbouwde MKI kan zo het '
      'verschil maken bij de gunning. Meer daarover op de pagina <a href="/mki-berekening/aanbesteding/">MKI in aanbestedingen</a>.'),
@@ -530,7 +434,7 @@ mki_body = f'''{page_hero([("Home", "/"), ("MKI-berekening", "/mki-berekening/")
         "<strong>Aanbestedingen</strong>, waar een lage MKI u een voordeel geeft op uw inschrijving, bijvoorbeeld bij Rijkswaterstaat, ProRail en gemeenten.",
         "<strong>GWW-projecten</strong>, zoals bruggen, kademuren, wegen, dijken en kabeltracés.",
         "<strong>Ontwerpkeuzes</strong>, om te zien welk materiaal of welke variant de meeste milieuwinst geeft.",
-        '<strong>Gebouwen</strong>: daar heet het de <a href="/mpg-berekening/">MPG</a>, verplicht bij de vergunning.',
+        "<strong>Duurzaamheidsambities</strong> van een opdrachtgever die de milieu-impact van een project wil sturen of verantwoorden.",
     ]))}
 
   {section(head("Per sector", "MKI-berekening voor uw type project", "Bij elk soort bouwwerk zit de milieuwinst ergens anders. Lees wat er bij uw project speelt.") + cards(MKI_SECTOREN), alt=True)}
@@ -731,87 +635,16 @@ sector_page("mki", "/mki-berekening/", "MKI-berekening", "kademuren-dijken", "Ka
     "MKI-berekening kademuren en dijken")
 
 # ==================================================================
-# MPG
-# ==================================================================
-MPG_FAQ = [
-    ("Wanneer is een MPG-berekening verplicht?",
-     "Bij nieuwbouw van woningen en kantoren, en sinds 1 juli 2026 ook van onder meer scholen, winkels, zorggebouwen en bedrijfshallen. "
-     "De berekening hoort bij de aanvraag van de omgevingsvergunning of bij de bouwmelding."),
-    ("Wat is er op 1 juli 2026 veranderd?",
-     "Versie 2.0 van de Bepalingsmethode Milieuprestatie Bouwwerken is ingegaan, met meer milieucategorieën. De eisen zijn daarop aangepast: "
-     "voor kantoren is de eis aangescherpt, er gelden voor het eerst eisen voor meer soorten gebouwen en voor kleine woningen en niet-compacte kantoren geldt een soepelere eis."),
-    ("Wat is het verschil tussen MPG en MKI?",
-     'Ze gebruiken dezelfde rekenmethode. De MPG is de milieuprestatie van een gebouw, uitgedrukt per vierkante meter per jaar. '
-     'De <a href="/mki-berekening/">MKI</a> wordt vooral in de GWW en bij aanbestedingen gebruikt.'),
-    ("Wat als mijn ontwerp niet aan de MPG-eis voldoet?",
-     "Dan zoeken we waar de grootste milieukosten zitten en rekenen we alternatieven door, zoals een andere fundering, vloer, gevel of isolatie. "
-     "Vaak zijn een paar gerichte keuzes genoeg."),
-    ("Welke gegevens hebben jullie nodig?",
-     "Tekeningen (plattegronden, gevels, doorsneden), een materiaalstaat of bestek en de installaties. Hoe completer, hoe nauwkeuriger de berekening."),
-    ("Tellen installaties mee in de MPG?",
-     "Ja. Ook installaties zoals een warmtepomp, zonnepanelen en ventilatie hebben een milieubelasting die meetelt."),
-    ("Geldt de MPG ook bij verbouw?",
-     "De wettelijke MPG-eis geldt voor nieuwbouw. Bij renovatie of transformatie is een berekening niet verplicht, maar wel nuttig als u wilt laten zien hoeveel milieuwinst hergebruik oplevert."),
-    ("Wat kost een MPG-berekening?",
-     f"Meestal {prijs('mpg_woning')} excl. btw voor een woning en {prijs('mpg_utiliteit')} voor een kantoor of utiliteitsgebouw. "
-     'Zie de pagina <a href="/kosten/">kosten</a>. Na een korte intake krijgt u een offerte op maat.'),
-]
-
-mpg_body = f'''{page_hero([("Home", "/"), ("MPG-berekening", "/mpg-berekening/")], "Gebouwen", "MPG-berekening laten maken",
-    "Een MPG-berekening bepaalt de milieuprestatie van een gebouw: de milieu-impact van alle materialen, per vierkante meter per jaar. Bij nieuwbouw van woningen, kantoren en sinds 1 juli 2026 ook van onder meer scholen, winkels en bedrijfshallen moet u aantonen dat het gebouw onder de wettelijke MPG-eis blijft. In2Impact maakt de berekening voor uw omgevingsvergunning of bouwmelding en laat zien hoe u met slimme materiaalkeuzes ruim onder de eis blijft.",
-    "/img/gww.jpg", "Grachtenpanden en een kademuur langs een gracht in de avondschemering")}
-
-  {two_col(
-    head("Wat het is", "Wat een MPG-berekening laat zien") +
-    "<p>De MPG staat voor Milieuprestatie Gebouwen. We nemen alle materialen in het gebouw mee, van fundering tot dak en installaties, en berekenen hun milieubelasting over de hele levensduur. De uitkomst is een bedrag in euro's per vierkante meter bruto vloeroppervlak per jaar. Hoe lager, hoe beter.</p>"
-    "<p>We rekenen volgens de Bepalingsmethode Milieuprestatie Bouwwerken, met een erkend rekeninstrument en gegevens uit de Nationale Milieudatabase. Sinds 1 juli 2026 geldt versie 2.0 van die methode, met aangepaste eisen.</p>",
-    head("Voor wie", "Voor wie we MPG-berekeningen maken") + checklist([
-        "<strong>Aannemers en bouwbedrijven</strong>, voor de bouwmelding en de dossiers onder de Wet kwaliteitsborging.",
-        "<strong>Ontwikkelaars en woningcorporaties</strong>, voor woningbouwprojecten en vergelijking van bouwsystemen.",
-        "<strong>Architecten</strong>, die in het ontwerp willen weten welke materiaalkeuze het verschil maakt.",
-        "<strong>Particulieren</strong> die een eigen woning bouwen en een MPG nodig hebben voor de vergunning.",
-    ]))}
-
-  {section(head("Ons advies", "Zo blijft u onder de MPG-eis", "Een MPG-berekening is meer dan een vinkje voor de vergunning. Vroeg in het ontwerp doorgerekend, laat hij zien waar de winst zit.") + checklist([
-        "<strong>Fundering en vloeren</strong>: vaak de grootste post. Een lichter gebouw vraagt minder fundering.",
-        "<strong>Hout en biobased materialen</strong>: houtskeletbouw of CLT scoort vaak gunstig.",
-        "<strong>Gevel en isolatie</strong>: het verschil tussen materialen is groter dan veel mensen denken.",
-        "<strong>Installaties</strong>: ook warmtepompen, zonnepanelen en leidingwerk tellen mee.",
-    ]), alt=True)}
-
-  {section(head("Werkwijze", "Van tekening tot MPG") + steps([
-        ("Intake", "We bespreken het gebouw, de planning en de tekeningen en gegevens die er zijn."),
-        ("Berekening", "We zetten alle materialen en installaties in een erkend rekeninstrument."),
-        ("Advies", "Zit u dicht bij de eis of erboven? Dan laten we zien welke keuzes de MPG verlagen."),
-        ("Rapport", "U krijgt een rapport dat u direct bij de vergunning of bouwmelding kunt indienen."),
-    ]))}
-
-  {faq_section("Vragen over de MPG-berekening", MPG_FAQ, alt=True)}
-
-  {cta("mpg")}'''
-
-PAGINAS.append(dict(
-    path="/mpg-berekening/", nav="mpg", og="/img/gww.jpg",
-    crumbs=[("Home", "/"), ("MPG-berekening", "/mpg-berekening/")],
-    title="MPG-berekening laten maken | In2Impact",
-    desc="MPG-berekening voor nieuwbouwwoningen, kantoren en utiliteitsbouw, voor uw omgevingsvergunning of bouwmelding. Voor aannemers en ontwikkelaars.",
-    service={"name": "MPG-berekening", "type": "Milieuprestatie Gebouwen (MPG) berekening",
-             "audience": "Aannemers, ontwikkelaars, architecten, woningcorporaties en particulieren"},
-    faq=MPG_FAQ, body=mpg_body))
-
-# ==================================================================
 # KOSTEN
 # ==================================================================
 KOSTEN_FAQ = [
     ("Wat kost een AERIUS-berekening?",
-     f"Meestal {prijs('aerius_een_fase')} excl. btw voor één fase, en {prijs('aerius_bouw_gebruik')} voor bouw- én gebruiksfase. "
-     f"Voor agrarische bedrijven is het {prijs('aerius_agrarisch')}, voor de bouwfase van infra {prijs('aerius_infra')}. "
+     f"Meestal {prijs('aerius_een_fase')} excl. btw voor de bouwfase, en {prijs('aerius_bouw_gebruik')} voor bouw- én gebruiksfase. "
+     f"Voor een groter infrawerk met meerdere werkvakken is het {prijs('aerius_infra')}. "
      "Hoe groter het project en hoe meer bronnen en varianten, hoe hoger in de bandbreedte. Na een korte intake krijgt u een offerte op maat met een vaste prijs."),
     ("Wat kost een MKI-berekening?",
      f"Een MKI-berekening van één ontwerp kost meestal {prijs('mki_basis')} excl. btw. Voor een aanbesteding met meerdere varianten en een uitgebreide "
      f"onderbouwing is het {prijs('mki_tender')}. De omvang van het ontwerp bepaalt waar u binnen die bandbreedte uitkomt. Na de intake krijgt u een offerte op maat."),
-    ("Wat kost een MPG-berekening?",
-     f"Een MPG-berekening voor een woning of klein woningbouwproject kost meestal {prijs('mpg_woning')} excl. btw, voor een kantoor of utiliteitsgebouw {prijs('mpg_utiliteit')}. De prijs hangt af van de omvang van het gebouw en de beschikbare gegevens."),
     ("Is de prijs vast?",
      "Ja. Na de intake krijgt u een offerte op maat met een vaste prijs voor de afgesproken berekening. Alleen als het project onderweg wezenlijk verandert, overleggen we vooraf over meerwerk."),
     ("Hoe lang duurt een berekening?",
@@ -823,19 +656,16 @@ KOSTEN_FAQ = [
 
 def kosten_body():
     rows = [
-        ("AERIUS-berekening, één fase", "Bijvoorbeeld alleen de aanleg van een zonnepark of de bouwfase van een klein plan.", "aerius_een_fase"),
-        ("AERIUS-berekening, bouw- en gebruiksfase", "Bijvoorbeeld een woningbouwplan of bedrijfspand.", "aerius_bouw_gebruik"),
-        ("AERIUS-berekening agrarisch", "Stal of bedrijfswijziging, vergunde en nieuwe situatie.", "aerius_agrarisch"),
-        ("AERIUS-berekening infra", "Bouwfase van wegen, kades, bruggen of dijken, met werkvakken.", "aerius_infra"),
+        ("AERIUS-berekening, bouwfase", "Bijvoorbeeld de vervanging van een kademuur, brug of duiker, of de aanleg van een zonnepark.", "aerius_een_fase"),
+        ("AERIUS-berekening, bouw- en gebruiksfase", "Bijvoorbeeld een nieuwe of verbrede weg, waar ook het verkeer daarna meetelt.", "aerius_bouw_gebruik"),
+        ("AERIUS-berekening groot infrawerk", "Dijkversterking, lang kabeltracé of wegreconstructie met meerdere werkvakken.", "aerius_infra"),
         ("MKI-berekening", "Eén ontwerp, met rapport.", "mki_basis"),
         ("MKI voor een aanbesteding", "Inclusief varianten en onderbouwing voor uw inschrijving.", "mki_tender"),
-        ("MPG-berekening woning", "Eengezinswoning of klein woningbouwproject.", "mpg_woning"),
-        ("MPG-berekening utiliteit", "Kantoor, school, winkel of bedrijfshal.", "mpg_utiliteit"),
     ]
     trs = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class=\"prijs\">{prijs(k)}</td></tr>" for a, b, k in rows)
     uur = prijs("uurtarief")
-    return f'''{page_hero([("Home", "/"), ("Kosten", "/kosten/")], "Kosten", "Wat kost een AERIUS-, MKI- of MPG-berekening?",
-    f"Een AERIUS-berekening kost meestal {prijs('aerius_een_fase')} voor één fase en {prijs('aerius_bouw_gebruik')} voor bouw- én gebruiksfase. Een MKI-berekening kost {prijs('mki_basis')}, een MPG-berekening voor een woning {prijs('mpg_woning')}. Alle bedragen zijn exclusief btw. Waar uw project binnen die bandbreedte valt, hangt af van de omvang van het werk. Na een korte intake krijgt u een offerte op maat met een vaste prijs.")}
+    return f'''{page_hero([("Home", "/"), ("Kosten", "/kosten/")], "Kosten", "Wat kost een AERIUS- of MKI-berekening?",
+    f"Een AERIUS-berekening voor de bouwfase van een infraproject kost meestal {prijs('aerius_een_fase')}, voor bouw- én gebruiksfase {prijs('aerius_bouw_gebruik')}. Een MKI-berekening kost {prijs('mki_basis')}, voor een aanbesteding met varianten {prijs('mki_tender')}. Alle bedragen zijn exclusief btw. Waar uw project binnen die bandbreedte valt, hangt af van de omvang van het werk. Na een korte intake krijgt u een offerte op maat met een vaste prijs.")}
 
   {section(head("Prijsindicatie", "Wat u ongeveer kwijt bent", "De bedragen hieronder zijn bandbreedtes, exclusief btw. De prijs hangt af van de omvang van het werk: het aantal bronnen of onderdelen, de fases en het aantal varianten. U krijgt altijd eerst een offerte op maat met een vaste prijs.") +
     f'<table class="price-table"><thead><tr><th>Berekening</th><th>Voorbeeld</th><th>Prijsindicatie</th></tr></thead><tbody>{trs}</tbody></table>' +
@@ -843,7 +673,7 @@ def kosten_body():
 
   {two_col(
     head("Wat de prijs bepaalt", "Waar de prijs van afhangt") + checklist([
-        "<strong>Aantal bronnen of onderdelen</strong>: meer machines, stallen of bouwdelen betekent meer rekenwerk.",
+        "<strong>Aantal bronnen of onderdelen</strong>: meer machines, werkvakken of bouwdelen betekent meer rekenwerk.",
         "<strong>Fases</strong>: alleen de bouwfase, of ook de gebruiksfase.",
         "<strong>Varianten</strong>: elke extra variant of maatregel wordt apart doorgerekend.",
         "<strong>Gegevens</strong>: als gegevens nog ontbreken, maken we onderbouwde aannames.",
@@ -855,7 +685,6 @@ def kosten_body():
   {section(head("Per dienst", "Meer over de berekeningen") + cards([
         ("AERIUS-berekening", "/aerius-berekening/", "Stikstofdepositie voor bouw- en gebruiksfase."),
         ("MKI-berekening", "/mki-berekening/", "Milieukosten van uw ontwerp, met varianten."),
-        ("MPG-berekening", "/mpg-berekening/", "Milieuprestatie van uw gebouw voor de vergunning."),
     ]), alt=True)}
 
   {faq_section("Vragen over de kosten", KOSTEN_FAQ)}
@@ -866,15 +695,15 @@ def kosten_body():
 PAGINAS.append(dict(
     path="/kosten/", nav="kosten",
     crumbs=[("Home", "/"), ("Kosten", "/kosten/")],
-    title="Kosten AERIUS-, MKI- en MPG-berekening | In2Impact",
-    desc="Wat kost een AERIUS-, MKI- of MPG-berekening? Indicatieprijzen, wat de prijs bepaalt en doorlooptijden.",
+    title="Kosten AERIUS- en MKI-berekening | In2Impact",
+    desc="Wat kost een AERIUS- of MKI-berekening voor een infraproject? Prijsindicaties, wat de prijs bepaalt en doorlooptijden.",
     faq=KOSTEN_FAQ, body=kosten_body()))
 
 # ==================================================================
 # CONTACT
 # ==================================================================
 contact_body = f'''{page_hero([("Home", "/"), ("Contact", "/contact/")], "Contact", "Offerte aanvragen",
-    "Beschrijf kort uw project. Binnen één werkdag laten we weten wat de mogelijkheden, de doorlooptijd en de kosten zijn. Bellen kan ook: voor AERIUS 06 20 59 53 39, voor MKI en MPG 06 83 90 45 17.")}
+    "Beschrijf kort uw project. Binnen één werkdag laten we weten wat de mogelijkheden, de doorlooptijd en de kosten zijn. Bellen kan ook: voor AERIUS 06 20 59 53 39, voor MKI 06 83 90 45 17.")}
 
   <section class="contact-band" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
@@ -882,11 +711,11 @@ contact_body = f'''{page_hero([("Home", "/"), ("Contact", "/contact/")], "Contac
         <p class="kicker">Contactgegevens</p>
         <h2 id="contact-title" style="margin-top:12px">Vertel ons over uw project</h2>
         <span class="rule"></span>
-        <p>Bedrijf of particulier: we denken graag mee. In2Impact is een ingenieursbureau uit Buitenpost en werkt voor projecten in heel Nederland.</p>
+        <p>Aannemer, ingenieursbureau of overheid: we denken graag mee. In2Impact is een ingenieursbureau uit Buitenpost en werkt voor projecten in heel Nederland.</p>
         <dl>
           <dt>E-mail</dt><dd><a href="mailto:{MAIL}" style="color:inherit">{MAIL}</a></dd>
           <dt>AERIUS</dt><dd><a href="tel:{TEL_AERIUS[1]}" style="color:inherit">{TEL_AERIUS[0]}</a></dd>
-          <dt>MKI en MPG</dt><dd><a href="tel:{TEL_MKI[1]}" style="color:inherit">{TEL_MKI[0]}</a></dd>
+          <dt>MKI</dt><dd><a href="tel:{TEL_MKI[1]}" style="color:inherit">{TEL_MKI[0]}</a></dd>
           <dt>Adres</dt><dd>{ADRES}</dd>
           <dt>KvK</dt><dd>{KVK}</dd>
         </dl>
@@ -904,8 +733,7 @@ contact_body = f'''{page_hero([("Home", "/"), ("Contact", "/contact/")], "Contac
           <select id="f-type" name="berekening">
             <option value="AERIUS-berekening" data-k="aerius">AERIUS-berekening</option>
             <option value="MKI-berekening" data-k="mki">MKI-berekening</option>
-            <option value="MPG-berekening" data-k="mpg">MPG-berekening</option>
-            <option value="Meerdere berekeningen">Meerdere berekeningen</option>
+            <option value="AERIUS en MKI">AERIUS en MKI</option>
             <option value="Weet ik nog niet, ik wil advies">Weet ik nog niet, ik wil advies</option>
           </select>
         </label>
@@ -921,7 +749,7 @@ PAGINAS.append(dict(
     path="/contact/", nav="contact",
     crumbs=[("Home", "/"), ("Contact", "/contact/")],
     title="Offerte aanvragen | In2Impact",
-    desc="Vraag een offerte aan voor een AERIUS-, MKI- of MPG-berekening. Binnen één werkdag reactie, met een vaste prijs na intake.",
+    desc="Vraag een offerte aan voor een AERIUS- of MKI-berekening. Binnen één werkdag reactie, met een vaste prijs na intake.",
     scripts=["/assets/contact.js"], body=contact_body))
 
 # ==================================================================
@@ -988,5 +816,5 @@ PAGINAS.append(dict(
     desc="Deze pagina bestaat niet (meer).",
     body=page_hero([("Home", "/"), ("Niet gevonden", "/404.html")], "404", "Deze pagina bestaat niet (meer)",
         'Misschien zoekt u een van deze pagina\'s: <a href="/aerius-berekening/">AERIUS-berekening</a>, '
-        '<a href="/mki-berekening/">MKI-berekening</a>, <a href="/mpg-berekening/">MPG-berekening</a>, '
+        '<a href="/mki-berekening/">MKI-berekening</a>, '
         '<a href="/kosten/">kosten</a> of <a href="/contact/">contact</a>.')))

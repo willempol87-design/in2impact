@@ -24,7 +24,7 @@ TEL_AERIUS = ("06 20 59 53 39", "+31620595339")
 TEL_MKI = ("06 83 90 45 17", "+31683904517")
 ADRES = "Ried 10, 9285 KK Buitenpost"
 KVK = "42128586"
-VASTE_ZIN = ("In2Impact · Ingenieursbureau voor AERIUS, MKI en MPG · Vanuit Noord-Nederland "
+VASTE_ZIN = ("In2Impact · Ingenieursbureau voor AERIUS en MKI in de infra · Vanuit Noord-Nederland "
              "voor heel Nederland · Ried 10, 9285 KK Buitenpost · KvK 42128586")
 
 LOGO_SVG = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 C6 18 20 6 44 4 C44 28 32 42 6 42Z" fill="#1f9d55"/>'
@@ -33,7 +33,6 @@ LOGO_SVG = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 C6 18 20
 
 NAV = [("aerius", "/aerius-berekening/", "AERIUS"),
        ("mki", "/mki-berekening/", "MKI"),
-       ("mpg", "/mpg-berekening/", "MPG"),
        ("kosten", "/kosten/", "Kosten")]
 
 
@@ -59,8 +58,8 @@ def org_ld():
         "@id": ORG_ID,
         "name": "In2Impact",
         "slogan": "Inzicht in impact",
-        "description": ("Ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland AERIUS-stikstofberekeningen, "
-                        "MKI-berekeningen en MPG-berekeningen voor projecten in heel Nederland."),
+        "description": ("Ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland AERIUS-stikstofberekeningen en "
+                        "MKI-berekeningen voor infraprojecten in heel Nederland: bruggen, kademuren, wegen, dijken en kabeltracés."),
         "url": SITE + "/",
         "logo": SITE + "/img/logo-mail-groot.png",
         "image": SITE + "/img/hero.jpg",
@@ -69,7 +68,7 @@ def org_ld():
         "contactPoint": [
             {"@type": "ContactPoint", "contactType": "AERIUS-berekeningen", "telephone": TEL_AERIUS[1],
              "email": MAIL, "areaServed": "NL", "availableLanguage": "nl"},
-            {"@type": "ContactPoint", "contactType": "MKI- en MPG-berekeningen", "telephone": TEL_MKI[1],
+            {"@type": "ContactPoint", "contactType": "MKI-berekeningen", "telephone": TEL_MKI[1],
              "email": MAIL, "areaServed": "NL", "availableLanguage": "nl"},
         ],
         "address": {"@type": "PostalAddress", "streetAddress": "Ried 10", "postalCode": "9285 KK",
@@ -83,14 +82,14 @@ def org_ld():
         "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": KVK},
         "knowsAbout": ["AERIUS Calculator", "stikstofdepositie", "natuurvergunning", "Natura 2000",
                        "Milieukostenindicator (MKI)", "DuboCalc", "Nationale Milieudatabase",
-                       "Milieuprestatie Gebouwen (MPG)", "Bepalingsmethode Milieuprestatie Bouwwerken"],
+                       "Bepalingsmethode Milieuprestatie Bouwwerken", "grond-, weg- en waterbouw (GWW)",
+                       "bruggen", "kademuren", "dijkversterking", "kabeltracés"],
         "knowsLanguage": "nl",
         "hasOfferCatalog": {
             "@type": "OfferCatalog", "name": "Diensten",
             "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AERIUS-berekening", "url": SITE + "/aerius-berekening/"}},
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "MKI-berekening", "url": SITE + "/mki-berekening/"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "MPG-berekening", "url": SITE + "/mpg-berekening/"}},
             ]},
     }
 
@@ -108,7 +107,7 @@ def service_ld(p):
         "provider": {"@id": ORG_ID},
         "areaServed": {"@type": "Country", "name": "Nederland"},
         "audience": {"@type": "BusinessAudience",
-                     "audienceType": s.get("audience", "Aannemers, ingenieursbureaus, overheden en ontwikkelaars")},
+                     "audienceType": s.get("audience", "Aannemers, ingenieursbureaus, gemeenten, provincies, waterschappen en Rijkswaterstaat")},
     }
 
 
@@ -163,12 +162,12 @@ def faq_section(title, items, alt=False):
 
 def cta(dienst="", tekst=None):
     tel = TEL_AERIUS if dienst == "aerius" else TEL_MKI
-    label = {"aerius": "AERIUS", "mki": "MKI", "mpg": "MPG"}.get(dienst)
+    label = {"aerius": "AERIUS", "mki": "MKI"}.get(dienst)
     q = f"?dienst={dienst}" if dienst else ""
     tel_html = (f'<p>Liever even bellen over uw {label}-berekening? '
                 f'<a class="tel" href="tel:{tel[1]}">{tel[0]}</a></p>') if label else \
                (f'<p>Bel voor AERIUS <a class="tel" href="tel:{TEL_AERIUS[1]}">{TEL_AERIUS[0]}</a>, '
-                f'voor MKI en MPG <a class="tel" href="tel:{TEL_MKI[1]}">{TEL_MKI[0]}</a>.</p>')
+                f'voor MKI <a class="tel" href="tel:{TEL_MKI[1]}">{TEL_MKI[0]}</a>.</p>')
     tekst = tekst or "Beschrijf kort uw project. Binnen één werkdag hoort u wat de mogelijkheden, de doorlooptijd en de prijs zijn."
     return f'''<section class="cta-band" aria-labelledby="cta-titel">
     <div class="wrap">
@@ -215,7 +214,7 @@ def footer():
   <div class="wrap cols">
     <div>
       <h3>In2Impact</h3>
-      <p>Ingenieursbureau voor AERIUS-, MKI- en MPG-berekeningen. Vanuit Noord-Nederland voor heel Nederland.</p>
+      <p>Ingenieursbureau voor AERIUS- en MKI-berekeningen in de infra. Vanuit Noord-Nederland voor heel Nederland.</p>
       <p>{ADRES}<br>KvK {KVK}</p>
     </div>
     <div>
@@ -223,7 +222,6 @@ def footer():
       <ul>
         <li><a href="/aerius-berekening/">AERIUS-berekening</a></li>
         <li><a href="/mki-berekening/">MKI-berekening</a></li>
-        <li><a href="/mpg-berekening/">MPG-berekening</a></li>
         <li><a href="/kosten/">Kosten</a></li>
         <li><a href="/contact/">Offerte aanvragen</a></li>
       </ul>
@@ -233,7 +231,7 @@ def footer():
       <ul>
         <li><a href="mailto:{MAIL}">{MAIL}</a></li>
         <li>AERIUS: <a href="tel:{TEL_AERIUS[1]}">{TEL_AERIUS[0]}</a></li>
-        <li>MKI en MPG: <a href="tel:{TEL_MKI[1]}">{TEL_MKI[0]}</a></li>
+        <li>MKI: <a href="tel:{TEL_MKI[1]}">{TEL_MKI[0]}</a></li>
         <li><a href="/privacy/">Privacyverklaring</a></li>
       </ul>
     </div>
