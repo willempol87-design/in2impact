@@ -15,27 +15,34 @@ Prijzen die nog ingevuld moeten worden staan in PRIJZEN hieronder.
 from build import page_hero, faq_section, cta, related, esc, org_ld, MAIL, TEL_AERIUS, TEL_MKI, ADRES, KVK
 
 # ------------------------------------------------------------------
-# PRIJZEN: vul hier de vanaf-prijzen in (excl. btw). Zolang een waarde
+# PRIJZEN: bandbreedtes (laag, hoog) in euro's excl. btw. Zolang een waarde
 # None is, staat er een gele placeholder op de site.
 # ------------------------------------------------------------------
 PRIJZEN = {
-    "aerius_een_fase": None,      # AERIUS, één fase (alleen bouw- of alleen gebruiksfase), overzichtelijk project
-    "aerius_bouw_gebruik": None,  # AERIUS, bouw- én gebruiksfase, bijv. woningbouwplan
-    "aerius_agrarisch": None,     # AERIUS agrarisch bedrijf / stal
-    "aerius_infra": None,         # AERIUS infra/GWW bouwfase, lijnvormig of meerdere werkvakken
-    "mki_basis": None,            # MKI-berekening één ontwerp
-    "mki_tender": None,           # MKI voor een tender, inclusief varianten en onderbouwing
-    "mpg_woning": None,           # MPG woning / klein woningbouwproject
-    "mpg_utiliteit": None,        # MPG kantoor of utiliteitsgebouw
-    "uurtarief": None,            # uurtarief voor meerwerk, vragen bevoegd gezag e.d.
+    "aerius_een_fase": (400, 900),      # AERIUS, één fase (alleen bouw- of alleen gebruiksfase), overzichtelijk project
+    "aerius_bouw_gebruik": (700, 1800),  # AERIUS, bouw- én gebruiksfase, bijv. woningbouwplan
+    "aerius_agrarisch": (800, 2000),     # AERIUS agrarisch bedrijf / stal
+    "aerius_infra": (900, 2500),         # AERIUS infra/GWW bouwfase, lijnvormig of meerdere werkvakken
+    "mki_basis": (900, 2500),            # MKI-berekening één ontwerp
+    "mki_tender": (2000, 6000),           # MKI voor een tender, inclusief varianten en onderbouwing
+    "mpg_woning": (350, 900),           # MPG woning / klein woningbouwproject
+    "mpg_utiliteit": (1000, 3500),        # MPG kantoor of utiliteitsgebouw
+    "uurtarief": 100,            # uurtarief voor meerwerk, vragen bevoegd gezag e.d.
 }
 
 
-def prijs(key, vanaf=True):
+def euro(v):
+    return f"€ {v:,}".replace(",", ".")
+
+
+def prijs(key):
+    """Bandbreedte (laag, hoog) of één bedrag, als tekst. None = gele placeholder."""
     v = PRIJZEN.get(key)
     if v is None:
         return '<span class="todo">€ [prijs invullen]</span>'
-    return ("vanaf " if vanaf else "") + f"€ {v:,}".replace(",", ".")
+    if isinstance(v, tuple):
+        return f"{euro(v[0])} tot {euro(v[1])}"
+    return euro(v)
 
 
 ARROW = '<span aria-hidden="true">→</span>'
@@ -103,8 +110,8 @@ HOME_FAQ = [
      'grond-, weg- en waterbouw. Een <a href="/mpg-berekening/">MPG-berekening</a> is de milieuprestatie van een gebouw, '
      "verplicht bij nieuwbouw van onder meer woningen en kantoren."),
     ("Wat kost een berekening?",
-     'Dat hangt af van de omvang van het project. Op de pagina <a href="/kosten/">kosten</a> staan vanaf-prijzen per soort '
-     "berekening. Na een korte intake krijgt u altijd een vaste prijs."),
+     'Dat hangt af van de omvang van het project. Op de pagina <a href="/kosten/">kosten</a> staan prijsindicaties per soort '
+     "berekening. Na een korte intake krijgt u altijd een offerte op maat met een vaste prijs."),
     ("Hoe snel kunnen jullie beginnen?",
      "U krijgt binnen één werkdag een reactie. Een overzichtelijke berekening is vaak binnen enkele werkdagen klaar, "
      "zodra de gegevens compleet zijn."),
@@ -241,8 +248,9 @@ AERIUS_FAQ = [
      "Meestal wel. Met een stikstofonderzoek of stikstofberekening wordt vrijwel altijd een berekening met AERIUS Calculator bedoeld, "
      "met een toelichting op de uitgangspunten en de uitkomst. Die toelichting leveren we standaard mee."),
     ("Wat kost een AERIUS-berekening?",
-     'Dat hangt af van de omvang van het project en het aantal bronnen. Op de pagina <a href="/kosten/">kosten</a> staan '
-     "vanaf-prijzen. Na een korte intake ontvangt u een vaste prijs, zodat u vooraf weet waar u aan toe bent."),
+     f"Meestal {prijs('aerius_een_fase')} excl. btw voor één fase en {prijs('aerius_bouw_gebruik')} voor bouw- én gebruiksfase. "
+     'Het hangt af van de omvang van het project en het aantal bronnen. Zie de pagina <a href="/kosten/">kosten</a>. '
+     "Na een korte intake ontvangt u een offerte op maat met een vaste prijs."),
     ("Hoe lang duurt een AERIUS-berekening?",
      "Voor een overzichtelijk project heeft u vaak binnen enkele werkdagen een rapport, zodra alle gegevens compleet zijn."),
     ("Met welke versie van AERIUS rekenen jullie?",
@@ -506,8 +514,8 @@ MKI_FAQ = [
      "Dan zoeken we in de Nationale Milieudatabase naar het product dat er het dichtst bij komt, of rekenen we met een "
      "milieuproductverklaring (EPD) van de leverancier. We geven altijd aan welke aannames we hebben gedaan."),
     ("Wat kost een MKI-berekening?",
-     'Dat hangt af van de omvang van het ontwerp en het aantal varianten. Op de pagina <a href="/kosten/">kosten</a> staan '
-     "vanaf-prijzen. Na de intake krijgt u een vaste prijs."),
+     f"Meestal {prijs('mki_basis')} excl. btw voor één ontwerp en {prijs('mki_tender')} voor een aanbesteding met varianten. "
+     'Het hangt af van de omvang van het ontwerp. Zie de pagina <a href="/kosten/">kosten</a>. Na de intake krijgt u een offerte op maat.'),
 ]
 
 mki_body = f'''{page_hero([("Home", "/"), ("MKI-berekening", "/mki-berekening/")], "Milieukosten", "MKI-berekening laten maken",
@@ -745,7 +753,8 @@ MPG_FAQ = [
     ("Geldt de MPG ook bij verbouw?",
      "De wettelijke MPG-eis geldt voor nieuwbouw. Bij renovatie of transformatie is een berekening niet verplicht, maar wel nuttig als u wilt laten zien hoeveel milieuwinst hergebruik oplevert."),
     ("Wat kost een MPG-berekening?",
-     'Op de pagina <a href="/kosten/">kosten</a> staan vanaf-prijzen. Na een korte intake krijgt u een vaste prijs.'),
+     f"Meestal {prijs('mpg_woning')} excl. btw voor een woning en {prijs('mpg_utiliteit')} voor een kantoor of utiliteitsgebouw. "
+     'Zie de pagina <a href="/kosten/">kosten</a>. Na een korte intake krijgt u een offerte op maat.'),
 ]
 
 mpg_body = f'''{page_hero([("Home", "/"), ("MPG-berekening", "/mpg-berekening/")], "Gebouwen", "MPG-berekening laten maken",
@@ -795,15 +804,16 @@ PAGINAS.append(dict(
 # ==================================================================
 KOSTEN_FAQ = [
     ("Wat kost een AERIUS-berekening?",
-     f"Een AERIUS-berekening voor een overzichtelijk project met één fase kost {prijs('aerius_een_fase')} excl. btw. "
-     "Bij bouw- én gebruiksfase, veel bronnen of meerdere varianten ligt de prijs hoger. Na een korte intake krijgt u een vaste prijs."),
+     f"Meestal {prijs('aerius_een_fase')} excl. btw voor één fase, en {prijs('aerius_bouw_gebruik')} voor bouw- én gebruiksfase. "
+     f"Voor agrarische bedrijven is het {prijs('aerius_agrarisch')}, voor de bouwfase van infra {prijs('aerius_infra')}. "
+     "Hoe groter het project en hoe meer bronnen en varianten, hoe hoger in de bandbreedte. Na een korte intake krijgt u een offerte op maat met een vaste prijs."),
     ("Wat kost een MKI-berekening?",
-     f"Een MKI-berekening van één ontwerp kost {prijs('mki_basis')} excl. btw. Een berekening van één ontwerp is goedkoper dan een tenderberekening "
-     "met meerdere varianten en een uitgebreide onderbouwing. Na de intake krijgt u een vaste prijs."),
+     f"Een MKI-berekening van één ontwerp kost meestal {prijs('mki_basis')} excl. btw. Voor een aanbesteding met meerdere varianten en een uitgebreide "
+     f"onderbouwing is het {prijs('mki_tender')}. De omvang van het ontwerp bepaalt waar u binnen die bandbreedte uitkomt. Na de intake krijgt u een offerte op maat."),
     ("Wat kost een MPG-berekening?",
-     f"Een MPG-berekening voor een woning of klein woningbouwproject kost {prijs('mpg_woning')} excl. btw. Voor kantoren en utiliteitsgebouwen hangt de prijs af van de omvang en de beschikbare gegevens."),
+     f"Een MPG-berekening voor een woning of klein woningbouwproject kost meestal {prijs('mpg_woning')} excl. btw, voor een kantoor of utiliteitsgebouw {prijs('mpg_utiliteit')}. De prijs hangt af van de omvang van het gebouw en de beschikbare gegevens."),
     ("Is de prijs vast?",
-     "Ja. Na de intake krijgt u een vaste prijs voor de afgesproken berekening. Alleen als het project onderweg wezenlijk verandert, overleggen we vooraf over meerwerk."),
+     "Ja. Na de intake krijgt u een offerte op maat met een vaste prijs voor de afgesproken berekening. Alleen als het project onderweg wezenlijk verandert, overleggen we vooraf over meerwerk."),
     ("Hoe lang duurt een berekening?",
      "Een overzichtelijke berekening is meestal binnen enkele werkdagen klaar, zodra de gegevens compleet zijn. Bij tenders stemmen we de planning af op de inschrijfdatum."),
     ("Zijn de prijzen inclusief btw?",
@@ -823,12 +833,12 @@ def kosten_body():
         ("MPG-berekening utiliteit", "Kantoor, school, winkel of bedrijfshal.", "mpg_utiliteit"),
     ]
     trs = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td class=\"prijs\">{prijs(k)}</td></tr>" for a, b, k in rows)
-    uur = prijs("uurtarief", vanaf=False)
+    uur = prijs("uurtarief")
     return f'''{page_hero([("Home", "/"), ("Kosten", "/kosten/")], "Kosten", "Wat kost een AERIUS-, MKI- of MPG-berekening?",
-    f"Een AERIUS-berekening voor een overzichtelijk project kost {prijs('aerius_een_fase')} excl. btw, een MKI-berekening {prijs('mki_basis')} en een MPG-berekening voor een woning {prijs('mpg_woning')}. De precieze prijs hangt af van het aantal bronnen, de fases en het aantal varianten. Na een korte intake krijgt u een vaste prijs, zodat u vooraf weet waar u aan toe bent.")}
+    f"Een AERIUS-berekening kost meestal {prijs('aerius_een_fase')} voor één fase en {prijs('aerius_bouw_gebruik')} voor bouw- én gebruiksfase. Een MKI-berekening kost {prijs('mki_basis')}, een MPG-berekening voor een woning {prijs('mpg_woning')}. Alle bedragen zijn exclusief btw. Waar uw project binnen die bandbreedte valt, hangt af van de omvang van het werk. Na een korte intake krijgt u een offerte op maat met een vaste prijs.")}
 
-  {section(head("Indicatieprijzen", "Vanaf-prijzen per berekening", "Alle prijzen zijn exclusief btw en gelden voor een overzichtelijk project. U krijgt altijd eerst een vaste prijs.") +
-    f'<table class="price-table"><thead><tr><th>Berekening</th><th>Voorbeeld</th><th>Prijs</th></tr></thead><tbody>{trs}</tbody></table>' +
+  {section(head("Prijsindicatie", "Wat u ongeveer kwijt bent", "De bedragen hieronder zijn bandbreedtes, exclusief btw. De prijs hangt af van de omvang van het werk: het aantal bronnen of onderdelen, de fases en het aantal varianten. U krijgt altijd eerst een offerte op maat met een vaste prijs.") +
+    f'<table class="price-table"><thead><tr><th>Berekening</th><th>Voorbeeld</th><th>Prijsindicatie</th></tr></thead><tbody>{trs}</tbody></table>' +
     f'<p class="note">Extra werk buiten de afspraak, zoals een nieuwe variant of een uitgebreide reactie op vragen van het bevoegd gezag, rekenen we tegen {uur} per uur excl. btw. Dat spreken we altijd vooraf met u af.</p>')}
 
   {two_col(
