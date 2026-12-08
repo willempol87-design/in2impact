@@ -24,11 +24,12 @@ TEL_AERIUS = ("06 20 59 53 39", "+31620595339")
 TEL_MKI = ("06 83 90 45 17", "+31683904517")
 ADRES = "Ried 10, 9285 KK Buitenpost"
 KVK = "42128586"
+THUISBASIS = ("In2Impact is een ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland maken we "
+              "AERIUS-stikstofberekeningen en MKI-berekeningen voor infraprojecten in heel Nederland.")
 VASTE_ZIN = ("In2Impact · Ingenieursbureau voor AERIUS en MKI in de infra · Vanuit Noord-Nederland "
              "voor heel Nederland · Ried 10, 9285 KK Buitenpost · KvK 42128586")
 
-REGIO = ('\n        <p class="regio">Ingenieursbureau uit Noord-Nederland, gevestigd in Buitenpost. '
-         'Zit u ergens anders in Nederland? Dan helpen we u ook graag.</p>')
+REGIO = f'\n        <p class="regio">{THUISBASIS}</p>'
 
 LOGO_SVG = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 C6 18 20 6 44 4 C44 28 32 42 6 42Z" fill="#1f9d55"/>'
             '<path d="M10 38 L19 29 L24 32 L36 16" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -61,8 +62,7 @@ def org_ld():
         "@id": ORG_ID,
         "name": "In2Impact",
         "slogan": "Inzicht in impact",
-        "description": ("Ingenieursbureau uit Buitenpost. Vanuit Noord-Nederland AERIUS-stikstofberekeningen en "
-                        "MKI-berekeningen voor infraprojecten in heel Nederland: bruggen, kademuren, wegen, dijken en kabeltracés."),
+        "description": THUISBASIS,
         "url": SITE + "/",
         "logo": SITE + "/img/logo-mail-groot.png",
         "image": SITE + "/img/hero.jpg",
@@ -171,8 +171,7 @@ def cta(dienst="", tekst=None):
                 f'<a class="tel" href="tel:{tel[1]}">{tel[0]}</a></p>') if label else \
                (f'<p>Bel voor AERIUS <a class="tel" href="tel:{TEL_AERIUS[1]}">{TEL_AERIUS[0]}</a>, '
                 f'voor MKI <a class="tel" href="tel:{TEL_MKI[1]}">{TEL_MKI[0]}</a>.</p>')
-    tekst = tekst or ("Beschrijf kort uw project. Binnen één werkdag hoort u wat de mogelijkheden, de doorlooptijd en de prijs zijn. "
-                      "Vanuit Buitenpost werken we voor projecten in heel Nederland.")
+    tekst = tekst or "Beschrijf kort uw project. Binnen één werkdag hoort u wat de mogelijkheden, de doorlooptijd en de prijs zijn."
     return f'''<section class="cta-band" aria-labelledby="cta-titel">
     <div class="wrap">
       <div>
@@ -218,7 +217,7 @@ def footer():
   <div class="wrap cols">
     <div>
       <h3>In2Impact</h3>
-      <p>Ingenieursbureau voor AERIUS- en MKI-berekeningen in de infra. Vanuit Noord-Nederland voor heel Nederland.</p>
+      <p>{THUISBASIS}</p>
       <p>{ADRES}<br>KvK {KVK}</p>
     </div>
     <div>
